@@ -1,15 +1,16 @@
-Docs approved with these changes, then commit them:
-- Libraries: Phase 1 uses argparse and rich, packaged with uv.
-  The web library choice moves to Phase 3 and no longer blocks.
-- Finish: the plan lists uncommitted files and unpushed
-  commits, takes the snapshot, and asks one confirmation that
-  names both counts. Move this from Open to Decided.
-- Session matching: by stored session ID first, then by cwd
-  equal to the task's worktree. When the fallback matches,
-  update the stored ID. Record that /clear changing the ID is
-  untested and add it to the Phase 1 manual checklist.
-- Environment setup stays out of Phase 1.
-- Fix START_HERE.md so it no longer calls FINDINGS.md an
-  empty template, and update the VERIFICATION.md attention
-  test to the three states and the fail-closed case.
-Then plan Phase 1 only and wait for my approval.
+Plan approved with these changes:
+- Use repos.toml with tomllib, no YAML dependency. Confirm
+  Python is 3.11 or later first. Only rich and the uv build
+  need checking against the internal index.
+- siesta never edits ~/.tmux.conf. It keeps its own config
+  under ~/.siesta/ and passes it when starting the tmux -L
+  siesta server. Replace --install-tmux-config with that.
+- Build finish immediately after start, before the attention
+  collectors, ls and next.
+- Stop for my review after task 4, and again once start and
+  finish both pass their tests.
+- Integration tests that need tmux, git in other repos, or
+  claude agents: give me the exact command, I run it in my
+  shell and paste the output. Do not ask to widen the sandbox.
+Update BUILD_PLAN.md and DECISIONS.md to match, commit, then
+begin task 1.
