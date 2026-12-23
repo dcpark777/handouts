@@ -1,10 +1,12 @@
-Tasks 1 to 4 approved. Commit them in one commit with uv.lock.
-Rulings:
-- All six design calls stand.
-- start writes the registry entry as its first step, so a
-  partly created task is recognized as ours and doctor can
-  offer cleanup. Add a test for a start that fails midway.
-- Use the self-ignoring .siesta/.gitignore.
-- Keep the caps at 8 and 6.
-Continue with doctor, then start, then finish, and stop for
-my review once start and finish both pass.
+Review stop 2 approved. Rulings:
+- finish: after killing the session, compare the worktree to
+  the snapshot. If it changed, take a second snapshot before
+  removing anything. If that fails, stop and leave the
+  worktree in place. Add a test for a write that lands
+  between the snapshot and the kill.
+- finish --keep also removes the tmux session, and prints the
+  worktree path and the exact commands to remove the worktree
+  and branch by hand.
+Commit as one commit, then continue with the attention
+collectors, ls and next. Stop when Phase 1 acceptance is
+ready for me to check.
